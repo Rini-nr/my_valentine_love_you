@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structurally Yours - Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(to bottom,#ffeef5,#ffd6e8,#ffe8f0);
+  color:#5a4e4d;
+  text-align:center;
+  transition:background 5s;
+}
+
+/* Sunset & Night */
+.sunset{
+  background:linear-gradient(to bottom,#ff9a9e,#fecfef,#fbc2eb);
+}
+.night{
+  background:linear-gradient(to bottom,#1a1a2e,#16213e,#0f3460);
+  color:white;
+}
+
+/* Clouds */
+#cloudContainer{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:200px;
+  overflow:hidden;
+  z-index:-1;
+}
+.cloud{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  opacity:0.5;
+  filter:blur(25px);
+  animation:moveClouds 70s linear infinite;
+}
+@keyframes moveClouds{
+  from{transform:translateX(-200px);}
+  to{transform:translateX(120vw);}
+}
+
+/* Glass Card */
+.card{
+  position:relative;
+  margin:120px auto;
+  padding:40px;
+  width:85%;
+  max-width:650px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(15px);
+  border-radius:25px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.12);
+}
+
+/* Fonts */
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:60px;
+  color:#c9184a;
+}
+h2{font-weight:300;}
+
+/* Button */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ffcad4;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:16px;
+}
+button:hover{
+  background:#f4acb7;
+  transform:translateY(-3px);
+}
+
+/* Sakura */
+.petal{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Love meter */
+#meterContainer{
+  width:80%;
+  height:20px;
+  background:#eee;
+  margin:20px auto;
+  border-radius:10px;
+  overflow:hidden;
+}
+#meter{
+  width:0;
+  height:100%;
+  background:#ff4d6d;
+  transition:width 3s;
+}
+
+/* Ring */
+#ring{
+  font-size:80px;
+  display:none;
+  animation:pop 1s ease forwards;
+}
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* Popups */
+.valPopup{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  padding:15px 25px;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  font-size:14px;
+  animation:fadeIn 1s ease;
+  z-index:9999;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Fireflies */
+.firefly{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:#fffacd;
+  border-radius:50%;
+  box-shadow:0 0 10px #fffacd;
+  animation:float 6s ease-in-out infinite alternate;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-20px);}
+}
+
+/* Fireworks */
+.firework{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:explode 1.2s ease-out forwards;
+}
+@keyframes explode{
+  from{transform:scale(1);opacity:1;}
+  to{transform:scale(8);opacity:0;}
+}
+
+/* Final Message */
+#final{
+  position:fixed;
+  top:45%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Great Vibes',cursive;
+  font-size:70px;
+  display:none;
+}
+
+/* Quiz */
+#quizContainer button{
+  margin:5px;
+  padding:10px 20px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+  background:#ffcad4;
+}
+#quizContainer button:hover{
+  background:#f4acb7;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_0f6e6e7b16.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+<div id="cloudContainer"></div>
+
+<div class="card">
+  <h1>Happy Valentine’s Day, My Engineer 🌸🏗️</h1>
+  <h2>Builder of bridges… and my forever home.</h2>
+
+  <p id="days"></p>
+
+  <div id="meterContainer">
+    <div id="meter"></div>
+  </div>
+
+  <div id="ring">💍</div>
+
+  <p id="letter"></p>
+
+  <button onclick="startLove()">Approve Structural Love 💌</button>
+</div>
+
+<div id="final">Structurally Yours, Forever 💕</div>
+
+<!-- Love Quiz -->
+<div id="quizContainer" style="display:none; margin-top:50px;">
+  <h2>💌 Love Quiz for My Forever 💕</h2>
+  <p id="quizQuestion"></p>
+  <div id="quizOptions"></div>
+  <p id="quizResult" style="font-weight:bold; margin-top:10px;"></p>
+  <button id="nextBtn" style="display:none;">Next Question</button>
+</div>
+
+<script>
+/* Wedding date */
+const weddingDate = new Date("2022-06-24");
+const today = new Date();
+const days = Math.floor((today - weddingDate)/(1000*60*60*24));
+document.getElementById("days").innerHTML =
+"Married for "+days+" days of certified structural stability 💞";
+
+/* Play music */
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+/* Clouds */
+const cloudContainer=document.getElementById("cloudContainer");
+for(let i=0;i<5;i++){
+  let cloud=document.createElement("div");
+  cloud.className="cloud";
+  cloud.style.width=Math.random()*250+150+"px";
+  cloud.style.height="90px";
+  cloud.style.top=Math.random()*150+"px";
+  cloud.style.animationDuration=(50+Math.random()*40)+"s";
+  cloudContainer.appendChild(cloud);
+}
+
+/* Sakura */
+setInterval(()=>{
+  let petal=document.createElement("div");
+  petal.className="petal";
+  petal.innerHTML="🌸";
+  petal.style.left=Math.random()*window.innerWidth+"px";
+  petal.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),12000);
+},350);
+
+/* Typewriter */
+const message = "You are my foundation, my strongest pillar, my forever design. No cracks, no failures — just a lifetime contract of love.";
+let i=0;
+function typeWriter(){
+  if(i<message.length){
+    document.getElementById("letter").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter,40);
+  }
+}
+
+/* Fireflies */
+function createFireflies(){
+  for(let i=0;i<30;i++){
+    let f=document.createElement("div");
+    f.className="firefly";
+    f.style.left=Math.random()*window.innerWidth+"px";
+    f.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(f);
+  }
+}
+
+/* Popups */
+const popMessages=[
+  "🌸 Structural Integrity: 100%",
+  "💘 Valentine Mode Activated",
+  "🏗️ Foundation Status: Unbreakable",
+  "💞 Love Load Capacity: Infinite",
+  "💍 Lifetime Contract Confirmed"
+];
+function showPopup(){
+  let popup=document.createElement("div");
+  popup.className="valPopup";
+  popup.innerHTML=popMessages[Math.floor(Math.random()*popMessages.length)];
+  document.body.appendChild(popup);
+  setTimeout(()=>popup.remove(),3000);
+}
+setInterval(showPopup,5000);
+
+/* Fireworks */
+function launchFireworks(){
+  let duration=5000;
+  let interval=100;
+  let fireInterval=setInterval(()=>{
+    for(let i=0;i<20;i++){
+      let f=document.createElement("div");
+      f.className="firework";
+      f.style.left=Math.random()*window.innerWidth+"px";
+      f.style.top=Math.random()*window.innerHeight+"px";
+      f.style.background="hsl("+Math.random()*360+",100%,70%)";
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1200);
+    }
+  },interval);
+  setTimeout(()=>clearInterval(fireInterval),duration);
+}
+
+/* Love Quiz Data */
+const loveQuiz = [
+  { question: "What’s the first thing you noticed about me?", options: ["Smile", "Eyes", "Sense of Humor", "All of the Above"], answer: "All of the Above" },
+  { question: "If we were to build a dream home, what room is your favorite?", options: ["Kitchen 🍳", "Bedroom 🛏️", "Living Room 🛋️", "Garden 🌸"], answer: "Garden 🌸" },
+  { question: "Which of these describes our love best?", options: ["Strong like concrete", "Warm like sunlight", "Forever like a blueprint", "All of the Above"], answer: "All of the Above" },
+  { question: "What’s my favorite way to surprise you?", options: ["Notes 💌", "Small gifts 🎁", "Random hugs 🤗", "All of the Above"], answer: "All of the Above" }
+];
+let currentQ = 0;
+
+// Show quiz question
+function showQuestion() {
+  const q = loveQuiz[currentQ];
+  document.getElementById("quizQuestion").innerText = q.question;
+  const optionsDiv = document.getElementById("quizOptions");
+  optionsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(opt);
+    optionsDiv.appendChild(btn);
+  });
+  document.getElementById("quizResult").innerText = "";
+  document.getElementById("nextBtn").style.display = "none";
+}
+
+// Check answer
+function checkAnswer(selected) {
+  const q = loveQuiz[currentQ];
+  const result = document.getElementById("quizResult");
+  if (selected === q.answer) {
+    result.innerText = "💖 Correct, my love!";
+    result.style.color = "pink";
+  } else {
+    result.innerText = `💌 Oops! The answer is: ${q.answer}`;
+    result.style.color = "red";
+  }
+  document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+// Next question
+document.getElementById("nextBtn").addEventListener("click", () => {
+  currentQ++;
+  if (currentQ < loveQuiz.length) {
+    showQuestion();
+  } else {
+    document.getElementById("quizContainer").innerHTML = "<h2>🎉 You finished the Love Quiz! ❤️ You know me so well!</h2>";
+  }
+});
+
+// Main sequence
+function startLove(){
+  document.getElementById("meter").style.width="100%";
+  document.getElementById("ring").style.display="block";
+  typeWriter();
+
+  setTimeout(()=>document.body.classList.add("sunset"),3000);
+  setTimeout(()=>{
+    document.body.classList.remove("sunset");
+    document.body.classList.add("night");
+    createFireflies();
+  },6000);
+
+  setTimeout(()=>{
+    document.getElementById("final").style.display="block";
+    launchFireworks();
+
+    // Show love quiz after fireworks
+    setTimeout(()=>{
+      document.getElementById("quizContainer").style.display="block";
+      showQuestion();
+    },2000);
+
+  },8000);
+}
+</script>
+</body>
+</html>
